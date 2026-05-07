@@ -1,0 +1,11 @@
+{
+    "registry-mirrors": [
+        "https://docker.m.daocloud.io",
+        "https://mirror.ccs.tencentyun.com",
+        "https://dockerproxy.com",
+        "https://huecker.io",
+        "https://dockerhub.timeweb.cloud",
+        "https://noohub.ru"
+    ],
+    "max-concurrent-downloads": 10
+}

@@ -1,0 +1,6 @@
+:3800 {
+    basicauth * {
+        tavernadmin $2a$14$a5VeuZRoa9BgYI/YhTprueOPzqK9VZC.o53bs1ZshnMet6.D8MZxm
+    }
+    reverse_proxy sillytavern:8000
+}

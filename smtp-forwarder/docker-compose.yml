@@ -1,0 +1,14 @@
+services:
+  smtp-forwarder:
+    build: .
+    container_name: smtp-forwarder
+    restart: unless-stopped
+    ports:
+      - "3333:25"
+    environment:
+      # 必填：你的转发服务地址
+      FORWARD_URL: ${FORWARD_URL}
+      # 必填：你的附件上传服务地址
+      ATTACH_UPLOAD_URL: ${ATTACH_UPLOAD_URL}
+      # 可选：如果你的 HTTP 服务需要 x-api-key，则配置这里
+      HTTP_API_KEY: ${HTTP_API_KEY}

@@ -1,0 +1,30 @@
+# --- Secrets / local-only files ---
+*.pem
+*.key
+*.p12
+*.pfx
+ssh-jd.pem
+sever.md
+passwords.txt
+**/credentials.txt
+**/passwords.txt
+
+# Env files (keep *.env.example)
+.env
+.env.local
+.env.*.local
+
+# --- Node / CDK ---
+**/node_modules/
+aws-cdk/cdk.out/
+aws-cdk/webapp/dist/
+
+# --- .NET ---
+**/bin/
+**/obj/
+
+# --- Logs / OS ---
+*.log
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:latest
+    container_name: redis-server
+    command: redis-server --requirepass 4QlIKu6ff0rRz2P4
+    ports:
+      - "4379:6379"
+    restart: always
+    volumes:
+      - ./redis_data:/data
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-server
+    environment:
+      MYSQL_ROOT_PASSWORD: JSQVsAMQsua112fH
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: DTIPq6eleOowtR2G
+      MYSQL_DATABASE: appdb
+    ports:
+      - "4306:3306"
+    restart: always
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+

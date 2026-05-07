@@ -1,0 +1,27 @@
+services:
+  sillytavern:
+    image: ghcr.nju.edu.cn/sillytavern/sillytavern:latest
+    container_name: sillytavern
+    restart: unless-stopped
+    expose:
+      - "8000"
+    volumes:
+      - ./config:/home/node/app/config
+      - ./data:/home/node/app/data
+      - ./plugins:/home/node/app/plugins
+      - ./extensions:/home/node/app/public/scripts/extensions/third-party
+    environment:
+      - NODE_ENV=production
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: sillytavern-gateway
+    restart: unless-stopped
+    depends_on:
+      - sillytavern
+    ports:
+      - "3800:3800"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy_data:/data
+      - ./caddy_config:/config
